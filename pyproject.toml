@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agreement-where-it-counts"
+version = "1.0.0"
+description = "LLM judge validity at the decision boundary: close-call agreement evals on MT-Bench and HelpSteer2"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Vignesh Balaji" },
+  { name = "Melvin Smith Sam Bruce" },
+]
+dependencies = [
+  "inspect_ai>=0.3.100",
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "pyarrow>=14",
+  "PyYAML>=6.0",
+  "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2612.43286"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agreement_where_it_counts"]

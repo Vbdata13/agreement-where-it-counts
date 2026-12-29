@@ -1,0 +1,24 @@
+# USD per 1M tokens, standard (non-batch) rates. Checked Nov 26, 2026.
+# Anthropic: platform.claude.com pricing page, cross-checked Nov 2-20, 2026 roundups.
+# OpenAI: OpenAI pricing page, cross-checked Nov 18-21, 2026 roundups.
+# OpenRouter: GET https://openrouter.ai/api/v1/models on Nov 26, 2026 (live API values).
+# Batch rates are 50% of these on Anthropic and OpenAI; the meter uses standard rates
+# unless a run explicitly opts into batch mode, so forecasts stay conservative.
+# Re-check before the full run if prices move; log any change in the run log.
+prices_per_million:
+  claude-haiku-5-5:   {input: 0.10, output: 0.50}   # prompts <=100K tokens; higher tier above 100K (not expected here)
+  claude-sonnet-5-5:  {input: 2.00, output: 10.00}
+  claude-opus-5-5:    {input: 4.00, output: 20.00}  # dropped from the judge list; kept for reference
+  gpt-6.2-sol:        {input: 2.00, output: 10.00}
+  gpt-6-luna:         {input: 0.10, output: 0.50}
+  deepseek/deepseek-v4.1-flash: {input: 0.14, output: 0.42}
+  qwen/qwen4-max:     {input: 1.425, output: 4.275}
+  openai/gpt-oss-120b: {input: 0.05, output: 0.25}
+
+# Hard caps from frozen.yaml (repeated here so the meter needs only this file).
+caps_usd:
+  openai_anthropic: 50
+  openrouter: 25
+stop_lines_usd:
+  openai_anthropic: 45
+  openrouter: 22

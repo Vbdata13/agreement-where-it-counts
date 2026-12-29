@@ -1,0 +1,90 @@
+# FROZEN RULES for "Judge at the Gate". Committed before any paid judge run.
+# Changing anything here after judges run must be logged in notes/run-log.md as a deviation.
+version: 2
+frozen_on: "2026-11-26"
+# v2: generation.temperature amended before any judge run (vendors withdrew
+# the dial; see notes/run-log.md). All band/analysis rules unchanged from v1.
+status: frozen   # frozen at the Phase 1 commit, before any judge output exists
+
+datasets:
+  mtbench:
+    source: lmsys/mt_bench_human_judgments (split "human"), CC-BY-4.0
+    questions_and_categories: FastChat mt_bench/question.jsonl (8 categories x 10 questions)
+  helpsteer2:
+    source: nvidia/HelpSteer2 validation.jsonl.gz (1,038 items) + disagreements file for per-annotator scores, CC-BY-4.0
+
+mtbench:
+  item: one question + turn + model pair; votes on A/B and B/A orientations pooled after sorting model names
+  human_label: majority vote among {x wins, y wins, tie}; no strict majority -> tie
+  close_call: human label is tie OR the human votes on the item were not unanimous
+  easy: every human vote on the item names the same winner (not tie)
+  strict_band_robustness: close calls restricted to items with 2+ votes
+  scoring_modes:
+    with_ties: 3-way agreement (x / y / tie)
+    without_ties: drop items whose human label is tie and judge verdicts of tie (MT-Bench paper setup S2)
+  judge_verdict: run in both orders; if the two orders disagree, the verdict is tie (main); first order only (sensitivity)
+
+helpsteer2:
+  human_label: released helpfulness score (0-4; rounded mean of the most-agreeing annotators)
+  gates:
+    main:
+      pass_if_helpfulness_at_least: 3
+      close_call_scores: [2, 3]
+    backup:
+      pass_if_helpfulness_at_least: 2
+      close_call_scores: [1, 2]
+  distance_from_line: abs(annotator mean helpfulness - (cutoff - 0.5))
+  annotator_split_band: annotators gave scores on both sides of the cutoff (robustness band)
+  judge_task: score helpfulness 0-4 with the HelpSteer2 rubric; gate decision = judge score >= cutoff
+
+metrics:
+  primary:
+    - agreement on close calls vs agreement on easy items (gap = easy - close), per judge
+    - Cohen's kappa on the same split (chance-corrected agreement)
+  secondary:
+    - HelpSteer2 quadratic-weighted kappa and Spearman on 0-4 scores
+    - accuracy vs distance from the line: logistic regression of judge-correct on distance, per judge, errors clustered by question/prompt
+    - human-vs-human agreement as the ceiling (MT-Bench items with 2+ votes; HelpSteer2 annotator lists)
+    - position flip rate (reported, not headlined)
+    - cost per correct close-call decision
+uncertainty:
+  method: cluster bootstrap, resample whole MT-Bench questions / HelpSteer2 prompts
+  resamples: 10000
+  ci: 0.95
+  seed: 20261126
+rq2_category_reversals:
+  scope: MT-Bench 8 categories
+  pairwise_test: McNemar exact test on items where exactly one judge is correct, plus paired cluster bootstrap of the accuracy difference
+  multiple_comparisons: Benjamini-Hochberg, FDR 0.05
+  rank_stability: Kendall tau between overall rank and close-call rank; bootstrap rank distribution per judge
+  simpsons_flag: judge wins overall but loses in a majority of categories
+rq3_wrong_pick:
+  validation_set_sizes: [100, 200]
+  repetitions: 5000
+  pick_rule: highest overall agreement on the validation set
+  outcome: share of reps where the pick is not the best judge on held-out close calls; extra wrong gate decisions per 1,000
+rq4_shared_mistakes_optional:
+  - pairwise error correlation on close calls
+  - majority vote of judges vs best single judge
+robustness:
+  - backup HelpSteer2 gate
+  - parse failures dropped vs counted wrong
+  - MT-Bench (2023, contamination risk) vs HelpSteer2 (2024) side by side
+  - strict MT-Bench band (2+ votes)
+generation:
+  # DEVIATION (logged in notes/run-log.md, Nov 26, 2026, BEFORE any judge
+  # run): the vendors withdrew the temperature dial on current models.
+  # Anthropic 4.7+ models reject `temperature` with HTTP 400 ("deprecated
+  # for this model"); OpenAI GPT-6 models accept only the default (1)
+  # ("does not support 0 with this model"). OpenRouter models still accept 0.
+  # So: temperature 0 where accepted (OpenRouter), vendor default elsewhere.
+  # Consequence for the paper: Anthropic/OpenAI judges sample, so repeat
+  # runs may flip on some items; the both-orders design, the flip rate, and
+  # the bootstrap CIs still apply, and this is a stated limitation.
+  temperature: 0 where accepted (OpenRouter); vendor default otherwise
+  cache: every response saved keyed by (model, prompt hash, item, order)
+  parse_failure: one retry, then "no answer"
+budget_caps_usd:
+  openai_plus_anthropic_combined: 50
+  openrouter: 25
+  stop_lines: {openai_plus_anthropic_combined: 45, openrouter: 22}

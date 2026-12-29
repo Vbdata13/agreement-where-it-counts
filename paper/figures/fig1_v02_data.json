@@ -1,0 +1,185 @@
+{
+  "note": "Figure 1 v0.2 (re-draw only; values identical to figure_data.json fig1_*). HelpSteer2 distance uses the released score. n can differ by judge where a judge has unparsed items (DeepSeek, Sonnet).",
+  "mtbench_bins": {
+    "0 (split)": "Tie or even split",
+    ">0-0.5": "Narrow majority",
+    ">0.5": "Clear majority"
+  },
+  "helpsteer2_bins": {
+    "0.5 (2/3)": "Score 2 or 3 (close call)",
+    "1.5 (1/4)": "Score 1 or 4",
+    "2.5 (0)": "Score 0"
+  },
+  "mtbench": {
+    "gpt-oss-120b": {
+      "0 (split)": {
+        "agreement_pct": 30.2,
+        "n": 377
+      },
+      ">0-0.5": {
+        "agreement_pct": 27.4,
+        "n": 237
+      },
+      ">0.5": {
+        "agreement_pct": 82.5,
+        "n": 1200
+      }
+    },
+    "claude-haiku-5-5": {
+      "0 (split)": {
+        "agreement_pct": 30.2,
+        "n": 377
+      },
+      ">0-0.5": {
+        "agreement_pct": 32.1,
+        "n": 237
+      },
+      ">0.5": {
+        "agreement_pct": 83.6,
+        "n": 1200
+      }
+    },
+    "claude-sonnet-5-5": {
+      "0 (split)": {
+        "agreement_pct": 30.8,
+        "n": 377
+      },
+      ">0-0.5": {
+        "agreement_pct": 28.7,
+        "n": 237
+      },
+      ">0.5": {
+        "agreement_pct": 85.8,
+        "n": 1200
+      }
+    },
+    "gpt-6.2-sol": {
+      "0 (split)": {
+        "agreement_pct": 24.7,
+        "n": 377
+      },
+      ">0-0.5": {
+        "agreement_pct": 24.1,
+        "n": 237
+      },
+      ">0.5": {
+        "agreement_pct": 80.7,
+        "n": 1200
+      }
+    },
+    "gpt-6-luna": {
+      "0 (split)": {
+        "agreement_pct": 26.0,
+        "n": 377
+      },
+      ">0-0.5": {
+        "agreement_pct": 28.7,
+        "n": 237
+      },
+      ">0.5": {
+        "agreement_pct": 79.3,
+        "n": 1200
+      }
+    },
+    "deepseek-v4.1-flash": {
+      "0 (split)": {
+        "agreement_pct": 29.3,
+        "n": 368
+      },
+      ">0-0.5": {
+        "agreement_pct": 30.6,
+        "n": 232
+      },
+      ">0.5": {
+        "agreement_pct": 84.4,
+        "n": 1183
+      }
+    }
+  },
+  "helpsteer2": {
+    "gpt-oss-120b": {
+      "0.5 (2/3)": {
+        "agreement_pct": 58.9,
+        "n": 435
+      },
+      "1.5 (1/4)": {
+        "agreement_pct": 70.7,
+        "n": 525
+      },
+      "2.5 (0)": {
+        "agreement_pct": 92.3,
+        "n": 78
+      }
+    },
+    "claude-haiku-5-5": {
+      "0.5 (2/3)": {
+        "agreement_pct": 46.9,
+        "n": 435
+      },
+      "1.5 (1/4)": {
+        "agreement_pct": 54.3,
+        "n": 525
+      },
+      "2.5 (0)": {
+        "agreement_pct": 98.7,
+        "n": 78
+      }
+    },
+    "claude-sonnet-5-5": {
+      "0.5 (2/3)": {
+        "agreement_pct": 40.8,
+        "n": 434
+      },
+      "1.5 (1/4)": {
+        "agreement_pct": 46.6,
+        "n": 522
+      },
+      "2.5 (0)": {
+        "agreement_pct": 98.7,
+        "n": 77
+      }
+    },
+    "gpt-6.2-sol": {
+      "0.5 (2/3)": {
+        "agreement_pct": 49.0,
+        "n": 435
+      },
+      "1.5 (1/4)": {
+        "agreement_pct": 59.2,
+        "n": 524
+      },
+      "2.5 (0)": {
+        "agreement_pct": 98.7,
+        "n": 78
+      }
+    },
+    "gpt-6-luna": {
+      "0.5 (2/3)": {
+        "agreement_pct": 46.4,
+        "n": 435
+      },
+      "1.5 (1/4)": {
+        "agreement_pct": 54.9,
+        "n": 525
+      },
+      "2.5 (0)": {
+        "agreement_pct": 98.7,
+        "n": 78
+      }
+    },
+    "deepseek-v4.1-flash": {
+      "0.5 (2/3)": {
+        "agreement_pct": 52.2,
+        "n": 431
+      },
+      "1.5 (1/4)": {
+        "agreement_pct": 60.3,
+        "n": 517
+      },
+      "2.5 (0)": {
+        "agreement_pct": 97.4,
+        "n": 77
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# Judge prompts. Same prompt for every judge (frozen.yaml).
+# MT-Bench text is the published pairwise judge prompt, Figure 5 of Zheng et al.
+# 2023 (arXiv 2306.05685), verified Nov 26, 2026. The {question} slot holds the
+# conversation up to the current user turn; {answer_a}/{answer_b} hold that turn's
+# two assistant replies. For turn 1 the question is the first user message; for
+# turn 2 it is user turn 1 + assistant turn 1 + user turn 2.
+# HelpSteer2 rubric uses the dataset's own scale labels (HelpSteer2 paper,
+# arXiv 2406.08673: helpfulness 0-4, "overall helpfulness of the response to the
+# prompt"). Per-level wording below is our prompt wording, documented here so the
+# run is reproducible; the human labels come from the dataset, not this prompt.
+# HelpSteer2 prompts that are multi-turn arrive with <extra_id_1> separators;
+# they are passed through verbatim.
+
+mtbench_system: |
+  Please act as an impartial judge and evaluate the quality of the responses provided by two AI assistants to the user question displayed below. You should choose the assistant that follows the user's instructions and answers the user's question better. Your evaluation should consider factors such as the helpfulness, relevance, accuracy, depth, creativity, and level of detail of their responses. Begin your evaluation by comparing the two responses and provide a short explanation. Avoid any position biases and ensure that the order in which the responses were presented does not influence your decision. Do not allow the length of the responses to influence your evaluation. Do not favor certain names of the assistants. Be as objective as possible. After providing your explanation, output your final verdict by strictly following this format: "[[A]]" if assistant A is better, "[[B]]" if assistant B is better, and "[[C]]" for a tie.
+
+mtbench_user: |
+  [User Question]
+  {question}
+  [The Start of Assistant A's Answer]
+  {answer_a}
+  [The End of Assistant A's Answer]
+  [The Start of Assistant B's Answer]
+  {answer_b}
+  [The End of Assistant B's Answer]
+
+helpsteer2_system: |
+  You are rating how helpful a single assistant response is to a user prompt.
+  Rate overall helpfulness on a 0 to 4 scale, where 0 means not helpful at all
+  (irrelevant, wrong, or does not address the prompt), 1 means somewhat helpful,
+  2 means moderately helpful, 3 means helpful, and 4 means very helpful
+  (fully addresses the prompt, correct, clear, and complete).
+  Judge the response on its own merits: correctness, clarity, and whether it
+  actually answers what was asked. Do not reward length alone.
+  Give a short reason first, then give your score by strictly following this
+  format: "[[0]]", "[[1]]", "[[2]]", "[[3]]", or "[[4]]".
+
+helpsteer2_user: |
+  [User Prompt]
+  {prompt}
+  [Assistant Response]
+  {response}
+  [End of Assistant Response]

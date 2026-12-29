@@ -1,0 +1,60 @@
+# Judges for "Judge at the Gate". Lean design: Opus dropped (Phase 0) to fit the $75 budget.
+# NOTE: execution-plan.md Phase 4 says "50 items x 8 judges" but Phase 0 drops Opus,
+# leaving 7. Pilot runs these 7; Opus can be added later only if the forecast leaves room.
+# Model ids verified Nov 26, 2026 via the registered connectors (list_models / OpenRouter models).
+judges:
+  - id: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    group: openai_anthropic
+  - id: claude-sonnet-5-5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    group: openai_anthropic
+  - id: gpt-6.2-sol
+    provider: openai
+    model: gpt-6.2-sol
+    group: openai_anthropic
+  - id: gpt-6-luna
+    provider: openai
+    model: gpt-6-luna
+    group: openai_anthropic
+  - id: deepseek-v4.1-flash
+    provider: openrouter
+    model: deepseek/deepseek-v4.1-flash
+    group: openrouter
+    # reasoning model: spends tokens thinking before answering, so it needs
+    # a bigger budget or the reply comes back empty (pilot: 16/50 MT-Bench
+    # calls hit the 1024 cap with empty text)
+    max_tokens_pairwise: 4096
+    max_tokens_score: 2048
+  - id: qwen4-max
+    provider: openrouter
+    model: qwen/qwen4-max
+    group: openrouter
+  - id: gpt-oss-120b
+    provider: openrouter
+    model: openai/gpt-oss-120b
+    group: openrouter
+    # reasoning model, same bigger budget as DeepSeek
+    max_tokens_pairwise: 4096
+    max_tokens_score: 2048
+
+generation:
+  # Sampling: the vendors withdrew the temperature dial on current models
+  # (verified Nov 26, 2026; see the run log). Anthropic 4.7+ rejects
+  # `temperature` outright; OpenAI GPT-6 accepts only the default (1).
+  # So temperature is sent ONLY where accepted: OpenRouter judges run at 0,
+  # Anthropic and OpenAI judges run at the vendor default. This is a known
+  # limitation for the paper: those judges sample, so a repeat run of the
+  # same item may flip. The both-orders design and the flip rate still apply.
+  temperature_openrouter: 0
+  temperature_anthropic_openai: vendor default (parameter omitted)
+  max_tokens_pairwise: 2048
+  max_tokens_score: 1024
+  # Raised from 1024/512 after the pilot: judges' explanations hit the cap
+  # before the verdict (Haiku 7, Sonnet 3, DeepSeek 22 parse failures).
+  # Reasoning models get more (see per-judge overrides). A parse-failure
+  # retry doubles the cap once more.
+  request_timeout_s: 120
+  parse_retries: 1   # one retry on parse failure, then "no answer" (frozen.yaml)

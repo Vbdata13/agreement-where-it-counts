@@ -1,0 +1,7 @@
+judge,run1_spend_usd,close_items,close_correct,usd_per_correct_close_call
+gpt-oss-120b,0.6,1117,489.0,0.0012
+claude-haiku-5-5,1.95,1117,452.0,0.0043
+claude-sonnet-5-5,15.24,1116,420.0,0.0363
+gpt-6.2-sol,5.83,1117,417.0,0.014
+gpt-6-luna,1.09,1117,419.0,0.0026
+deepseek-v4.1-flash,3.26,1098,460.0,0.0071
