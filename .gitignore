@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+cache/
+logs/
+data/raw/*
+!data/raw/SHA256SUMS
+data/processed/
+runs/

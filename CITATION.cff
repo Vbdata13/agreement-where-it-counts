@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+type: software
+title: "Agreement Where It Counts: LLM Judge Validity at the Decision Boundary"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+url: "https://arxiv.org/abs/2612.43286"
+authors:
+  - family-names: Balaji
+    given-names: Vignesh
+    affiliation: "Independent Researcher"
+  - family-names: Bruce
+    given-names: Melvin Smith Sam
+    affiliation: "Independent Researcher"
+references:
+  - type: article
+    title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+    authors:
+      - {family-names: Zheng, given-names: Lianmin}
+      - {family-names: Chiang, given-names: Wei-Lin}
+      - {family-names: Sheng, given-names: Ying}
+      - {family-names: Zhuang, given-names: Siyuan}
+      - {family-names: Wu, given-names: Zhanghao}
+      - {family-names: Zhuang, given-names: Yonghao}
+      - {family-names: Lin, given-names: Zi}
+      - {family-names: Li, given-names: Zhuohan}
+      - {family-names: Li, given-names: Dacheng}
+      - {family-names: Xing, given-names: Eric P.}
+      - {family-names: Zhang, given-names: Hao}
+      - {family-names: Gonzalez, given-names: Joseph E.}
+      - {family-names: Stoica, given-names: Ion}
+    year: 2023
+    conference: {name: "NeurIPS 2023 Datasets and Benchmarks Track"}
+    identifiers:
+      - {type: other, value: "arXiv:2306.05685"}
+  - type: article
+    title: "HelpSteer2: Open-source dataset for training top-performing reward models"
+    authors:
+      - {family-names: Wang, given-names: Zhilin}
+      - {family-names: Dong, given-names: Yi}
+      - {family-names: Delalleau, given-names: Olivier}
+      - {family-names: Zeng, given-names: Jiaqi}
+      - {family-names: Shen, given-names: Gerald}
+      - {family-names: Egert, given-names: Daniel}
+      - {family-names: Zhang, given-names: Jimmy J.}
+      - {family-names: Sreedhar, given-names: Makesh Narsimhan}
+      - {family-names: Kuchaiev, given-names: Oleksii}
+    year: 2024
+    conference: {name: "NeurIPS 2024 Datasets and Benchmarks Track"}
+    identifiers:
+      - {type: other, value: "arXiv:2406.08673"}

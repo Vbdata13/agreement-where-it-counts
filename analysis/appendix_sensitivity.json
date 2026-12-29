@@ -1,0 +1,462 @@
+{
+  "judges": [
+    "gpt-oss-120b",
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "gpt-6.2-sol",
+    "gpt-6-luna",
+    "deepseek-v4.1-flash"
+  ],
+  "n_boot": 10000,
+  "note": "Run-1 data, 6 finished judges. Qwen excluded (paused). Main-analysis gaps for comparison are in analysis/phase6_run1.json.",
+  "hs2_backup_cutoff_2": {
+    "gpt-oss-120b": {
+      "cutoff": 2,
+      "n_items": 1038,
+      "n_close": 216,
+      "n_easy": 822,
+      "gate_agreement": 0.818,
+      "close_agreement": 0.713,
+      "easy_agreement": 0.845,
+      "gap_pts": 13.3,
+      "ci95_pts": [
+        6.7,
+        19.7
+      ]
+    },
+    "claude-haiku-5-5": {
+      "cutoff": 2,
+      "n_items": 1038,
+      "n_close": 216,
+      "n_easy": 822,
+      "gate_agreement": 0.8,
+      "close_agreement": 0.657,
+      "easy_agreement": 0.837,
+      "gap_pts": 18.0,
+      "ci95_pts": [
+        11.0,
+        24.9
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "cutoff": 2,
+      "n_items": 1033,
+      "n_close": 216,
+      "n_easy": 817,
+      "gate_agreement": 0.726,
+      "close_agreement": 0.639,
+      "easy_agreement": 0.749,
+      "gap_pts": 11.0,
+      "ci95_pts": [
+        3.9,
+        18.0
+      ]
+    },
+    "gpt-6.2-sol": {
+      "cutoff": 2,
+      "n_items": 1037,
+      "n_close": 216,
+      "n_easy": 821,
+      "gate_agreement": 0.783,
+      "close_agreement": 0.699,
+      "easy_agreement": 0.805,
+      "gap_pts": 10.6,
+      "ci95_pts": [
+        3.8,
+        17.8
+      ]
+    },
+    "gpt-6-luna": {
+      "cutoff": 2,
+      "n_items": 1038,
+      "n_close": 216,
+      "n_easy": 822,
+      "gate_agreement": 0.762,
+      "close_agreement": 0.69,
+      "easy_agreement": 0.781,
+      "gap_pts": 9.1,
+      "ci95_pts": [
+        2.4,
+        15.8
+      ]
+    },
+    "deepseek-v4.1-flash": {
+      "cutoff": 2,
+      "n_items": 1025,
+      "n_close": 215,
+      "n_easy": 810,
+      "gate_agreement": 0.733,
+      "close_agreement": 0.647,
+      "easy_agreement": 0.756,
+      "gap_pts": 10.9,
+      "ci95_pts": [
+        3.9,
+        17.9
+      ]
+    }
+  },
+  "parse_failure_counted_wrong": {
+    "gpt-oss-120b": {
+      "mtbench": {
+        "n_items": 1814,
+        "n_items_with_parse_failure": 0,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.644,
+        "close_agreement": 0.342,
+        "easy_agreement": 0.827,
+        "gap_pts": 48.5,
+        "ci95_pts": [
+          42.8,
+          53.9
+        ]
+      },
+      "helpsteer2": {
+        "n_items": 1038,
+        "n_parse_failures": 0,
+        "n_close": 435,
+        "n_easy": 603,
+        "gate_agreement": 0.673,
+        "close_agreement": 0.589,
+        "easy_agreement": 0.735,
+        "gap_pts": 14.6,
+        "ci95_pts": [
+          8.8,
+          20.3
+        ]
+      }
+    },
+    "claude-haiku-5-5": {
+      "mtbench": {
+        "n_items": 1814,
+        "n_items_with_parse_failure": 0,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.658,
+        "close_agreement": 0.364,
+        "easy_agreement": 0.835,
+        "gap_pts": 47.1,
+        "ci95_pts": [
+          41.3,
+          52.9
+        ]
+      },
+      "helpsteer2": {
+        "n_items": 1038,
+        "n_parse_failures": 0,
+        "n_close": 435,
+        "n_easy": 603,
+        "gate_agreement": 0.545,
+        "close_agreement": 0.469,
+        "easy_agreement": 0.6,
+        "gap_pts": 13.1,
+        "ci95_pts": [
+          6.9,
+          19.2
+        ]
+      }
+    },
+    "claude-sonnet-5-5": {
+      "mtbench": {
+        "n_items": 1814,
+        "n_items_with_parse_failure": 0,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.669,
+        "close_agreement": 0.356,
+        "easy_agreement": 0.857,
+        "gap_pts": 50.1,
+        "ci95_pts": [
+          45.2,
+          55.1
+        ]
+      },
+      "helpsteer2": {
+        "n_items": 1038,
+        "n_parse_failures": 5,
+        "n_close": 435,
+        "n_easy": 603,
+        "gate_agreement": 0.478,
+        "close_agreement": 0.407,
+        "easy_agreement": 0.529,
+        "gap_pts": 12.2,
+        "ci95_pts": [
+          6.1,
+          18.4
+        ]
+      }
+    },
+    "gpt-6.2-sol": {
+      "mtbench": {
+        "n_items": 1814,
+        "n_items_with_parse_failure": 0,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.616,
+        "close_agreement": 0.299,
+        "easy_agreement": 0.807,
+        "gap_pts": 50.8,
+        "ci95_pts": [
+          45.9,
+          55.6
+        ]
+      },
+      "helpsteer2": {
+        "n_items": 1038,
+        "n_parse_failures": 1,
+        "n_close": 435,
+        "n_easy": 603,
+        "gate_agreement": 0.578,
+        "close_agreement": 0.49,
+        "easy_agreement": 0.642,
+        "gap_pts": 15.2,
+        "ci95_pts": [
+          9.1,
+          21.3
+        ]
+      }
+    },
+    "gpt-6-luna": {
+      "mtbench": {
+        "n_items": 1814,
+        "n_items_with_parse_failure": 0,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.616,
+        "close_agreement": 0.318,
+        "easy_agreement": 0.796,
+        "gap_pts": 47.8,
+        "ci95_pts": [
+          42.8,
+          52.8
+        ]
+      },
+      "helpsteer2": {
+        "n_items": 1038,
+        "n_parse_failures": 0,
+        "n_close": 435,
+        "n_easy": 603,
+        "gate_agreement": 0.546,
+        "close_agreement": 0.464,
+        "easy_agreement": 0.605,
+        "gap_pts": 14.1,
+        "ci95_pts": [
+          7.9,
+          20.2
+        ]
+      }
+    },
+    "deepseek-v4.1-flash": {
+      "mtbench": {
+        "n_items": 1814,
+        "n_items_with_parse_failure": 31,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.649,
+        "close_agreement": 0.345,
+        "easy_agreement": 0.833,
+        "gap_pts": 48.8,
+        "ci95_pts": [
+          43.9,
+          53.8
+        ]
+      },
+      "helpsteer2": {
+        "n_items": 1038,
+        "n_parse_failures": 13,
+        "n_close": 435,
+        "n_easy": 603,
+        "gate_agreement": 0.59,
+        "close_agreement": 0.517,
+        "easy_agreement": 0.642,
+        "gap_pts": 12.5,
+        "ci95_pts": [
+          6.4,
+          18.7
+        ]
+      }
+    }
+  },
+  "mtbench_single_order": {
+    "gpt-oss-120b": {
+      "order0": {
+        "order": 0,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.627,
+        "close_agreement": 0.239,
+        "easy_agreement": 0.861,
+        "gap_pts": 62.2,
+        "ci95_pts": [
+          57.3,
+          67.1
+        ]
+      },
+      "order1": {
+        "order": 1,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.625,
+        "close_agreement": 0.235,
+        "easy_agreement": 0.86,
+        "gap_pts": 62.5,
+        "ci95_pts": [
+          57.5,
+          67.3
+        ]
+      }
+    },
+    "claude-haiku-5-5": {
+      "order0": {
+        "order": 0,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.638,
+        "close_agreement": 0.27,
+        "easy_agreement": 0.86,
+        "gap_pts": 59.1,
+        "ci95_pts": [
+          54.5,
+          63.7
+        ]
+      },
+      "order1": {
+        "order": 1,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.636,
+        "close_agreement": 0.27,
+        "easy_agreement": 0.856,
+        "gap_pts": 58.6,
+        "ci95_pts": [
+          53.6,
+          63.4
+        ]
+      }
+    },
+    "claude-sonnet-5-5": {
+      "order0": {
+        "order": 0,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.653,
+        "close_agreement": 0.292,
+        "easy_agreement": 0.871,
+        "gap_pts": 57.9,
+        "ci95_pts": [
+          53.5,
+          62.4
+        ]
+      },
+      "order1": {
+        "order": 1,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.652,
+        "close_agreement": 0.286,
+        "easy_agreement": 0.872,
+        "gap_pts": 58.6,
+        "ci95_pts": [
+          53.9,
+          63.4
+        ]
+      }
+    },
+    "gpt-6.2-sol": {
+      "order0": {
+        "order": 0,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.605,
+        "close_agreement": 0.239,
+        "easy_agreement": 0.826,
+        "gap_pts": 58.7,
+        "ci95_pts": [
+          54.2,
+          63.2
+        ]
+      },
+      "order1": {
+        "order": 1,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.611,
+        "close_agreement": 0.251,
+        "easy_agreement": 0.829,
+        "gap_pts": 57.8,
+        "ci95_pts": [
+          53.1,
+          62.4
+        ]
+      }
+    },
+    "gpt-6-luna": {
+      "order0": {
+        "order": 0,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.597,
+        "close_agreement": 0.226,
+        "easy_agreement": 0.821,
+        "gap_pts": 59.5,
+        "ci95_pts": [
+          55.0,
+          63.9
+        ]
+      },
+      "order1": {
+        "order": 1,
+        "n_items": 1814,
+        "n_close": 682,
+        "n_easy": 1132,
+        "overall_agreement": 0.603,
+        "close_agreement": 0.235,
+        "easy_agreement": 0.825,
+        "gap_pts": 59.0,
+        "ci95_pts": [
+          54.3,
+          63.7
+        ]
+      }
+    },
+    "deepseek-v4.1-flash": {
+      "order0": {
+        "order": 0,
+        "n_items": 1796,
+        "n_close": 673,
+        "n_easy": 1123,
+        "overall_agreement": 0.643,
+        "close_agreement": 0.266,
+        "easy_agreement": 0.869,
+        "gap_pts": 60.3,
+        "ci95_pts": [
+          55.8,
+          64.7
+        ]
+      },
+      "order1": {
+        "order": 1,
+        "n_items": 1793,
+        "n_close": 673,
+        "n_easy": 1120,
+        "overall_agreement": 0.646,
+        "close_agreement": 0.27,
+        "easy_agreement": 0.871,
+        "gap_pts": 60.1,
+        "ci95_pts": [
+          55.0,
+          65.0
+        ]
+      }
+    }
+  }
+}
